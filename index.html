@@ -297,6 +297,80 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
 @media(max-width:560px){.head-row .btn.sm{white-space:nowrap;padding:10px 14px;font-size:13px;}.site-head .brand-name{display:none;}}
 .hero-copy>*:nth-child(5){animation-delay:.3s;}
 .hero-copy>*:nth-child(6){animation-delay:.36s;}
+
+/* ===== Rolagem mais curta (compactação) ===== */
+.section,.exp-section{padding-block:clamp(44px,6vw,80px);}
+.sec-head{margin-bottom:32px;}
+.hero{padding-block:clamp(36px,6vw,72px) clamp(40px,6vw,72px);}
+h1{font-size:clamp(2.2rem,4.4vw,3.55rem);}
+h2{font-size:clamp(1.7rem,3vw,2.45rem);}
+.hero-copy h1{margin-block:16px 18px;}
+.cta-row{margin-top:24px;}
+.chips{margin-top:22px;}
+.risk{padding-block:clamp(40px,5vw,64px);}
+.risk-grid{margin-top:26px;}
+.risk-foot{margin-top:20px;}
+.wa-band{padding-block:0 clamp(44px,6vw,80px);}
+.svc-img{aspect-ratio:2/1;}
+.svc-body{padding:18px 22px 0;}
+.svc-card{padding-bottom:22px;}
+.svc-norm{margin-bottom:10px;}
+.svc-card h3{margin-bottom:8px;}
+.svc-card p{margin-bottom:12px;}
+.svc-more{margin-top:auto;border-top:1px solid var(--line);}
+.svc-more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding-top:12px;font:600 13.5px/1 var(--text);color:var(--ink);}
+.svc-more summary::-webkit-details-marker{display:none;}
+.svc-more summary::after{content:"+";font:400 18px/1 var(--mono);color:var(--brand);transition:transform .2s;}
+.svc-more[open] summary::after{transform:rotate(45deg);}
+.svc-more .svc-list{margin-top:12px;}
+.svc-cta{margin-top:14px;}
+.seg-card{padding:22px 20px;}
+.seg-card h3{margin:10px 0 6px;}
+.exp-stat{margin-top:24px;padding-top:20px;}
+.step{padding:24px 24px 24px 0;}
+.pts li{padding-block:20px;}
+.faq-item summary{padding-block:17px;}
+.cta-band{padding-block:clamp(40px,5vw,64px);}
+.cta-band h2{margin-block:10px 14px;}
+.cta-band .btn-row{margin-top:22px;}
+.foot{padding-block:44px 24px;}
+.swipe-hint{display:none;}
+.mobile-panel a.btn{color:#fff;border-bottom:none;padding:15px 26px;font:600 15px/1 var(--text);}
+.mobile-panel a.btn svg{color:#fff;}
+#duvidas .wrap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(32px,5vw,72px);align-items:start;}
+#duvidas .sec-head{grid-template-columns:1fr;position:sticky;top:96px;margin-bottom:0;}
+.foot ul{gap:7px;}
+.foot-grid{row-gap:24px;}
+@media(max-width:820px){#duvidas .wrap{display:block;}#duvidas .sec-head{position:static;margin-bottom:24px;}}
+@media(max-width:820px){
+  .mcarousel{display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:84%;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;margin-inline:calc(-1 * clamp(20px,4vw,48px));padding-inline:clamp(20px,4vw,48px);scroll-padding-inline:clamp(20px,4vw,48px);padding-bottom:6px;scrollbar-width:none;}
+  .mcarousel::-webkit-scrollbar{display:none;}
+  .mcarousel>*{scroll-snap-align:start;}
+  .steps.mcarousel{grid-auto-columns:78%;}
+  .steps.mcarousel .step{padding-right:12px;}
+  .swipe-hint{display:block;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:-14px 0 14px;}
+  .band .swipe-hint,.risk .swipe-hint{color:var(--band-muted);}
+  .risk .swipe-hint{margin:18px 0 -12px;}
+  .risk-grid{margin-top:22px;}
+  .exp-cards{grid-template-columns:1fr 1fr;gap:10px;}
+  .exp-card{padding:16px 14px;}
+  .exp-card p{font-size:13.5px;}
+  .exp-stat{display:flex;align-items:center;gap:14px;margin-top:18px;padding-top:16px;}
+  .exp-stat-num{font-size:2.6rem;}
+  .exp-stat-label{margin-top:0;}
+  .sec-head{gap:12px;margin-bottom:24px;}
+  .why-grid,.contact-grid,.exp-grid{gap:28px;}
+  .hero .lede{font-size:1rem;}
+  .hero-inner,.why-grid,.contact-grid,.exp-grid,.sec-head{grid-template-columns:minmax(0,1fr)!important;}
+}
+@media(max-width:560px){
+  .foot-grid{grid-template-columns:1fr 1fr!important;gap:28px 20px;}
+  .foot-grid>div:first-child{grid-column:1/-1;}
+  .foot-grid>div:last-child{grid-column:1/-1;}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;}
+  .chips li{flex:none;}
+  .contact-info{gap:12px;margin-top:20px;}
+}
 </style>
 </head>
 <body>
@@ -390,7 +464,8 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
   <div class="wrap">
     <span class="eyebrow">O que está em jogo</span>
     <h2 id="risk-title">Sem laudo e ART, o risco fica com você.</h2>
-    <div class="risk-grid">
+    <p class="swipe-hint" aria-hidden="true">Deslize para ver mais <span>→</span></p>
+    <div class="risk-grid mcarousel">
       <div class="risk-card reveal"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><h3>Multas e interdição</h3><p>A fiscalização do trabalho e a Vigilância Sanitária podem autuar e interditar máquinas, caldeiras ou ambientes sem a documentação exigida pelas NRs e pela Lei 13.589.</p></div>
       <div class="risk-card reveal"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></span><h3>Seguro questionado</h3><p>Sem laudo e ART em dia, a seguradora pode contestar ou negar a indenização quando acontece um sinistro com o equipamento.</p></div>
       <div class="risk-card reveal"><span class="k"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M5 21h14"/><path d="M3 7h18"/><path d="m6 7-3 7a4 4 0 0 0 6 0z"/><path d="m18 7-3 7a4 4 0 0 0 6 0z"/></svg></span><h3>Responsabilidade do gestor</h3><p>Em caso de acidente, síndico, diretor ou proprietário pode responder civil e criminalmente se não comprovar que agiu para prevenir o risco.</p></div>
@@ -409,12 +484,13 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <p>Cada serviço é executado por engenheiro registrado no CREA, com emissão de Anotação de Responsabilidade Técnica — o documento que a lei e os órgãos fiscalizadores exigem.</p>
     </div>
 
-    <div class="svc-grid">
+    <p class="swipe-hint" aria-hidden="true">Deslize para ver mais <span>→</span></p>
+    <div class="svc-grid mcarousel">
 
       <!-- NR 12 -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vistoria e laudo NR 12 de máquinas em Recife e Pernambuco: prensa com cortina de luz e botão de emergência"><title>Vistoria e laudo NR 12 de máquinas em Recife e Pernambuco: prensa com cortina de luz e botão de emergência</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vistoria e laudo NR 12 de máquinas em Recife e Pernambuco: prensa com cortina de luz e botão de emergência"><title>Vistoria e laudo NR 12 de máquinas em Recife e Pernambuco: prensa com cortina de luz e botão de emergência</title>
             <defs>
               <linearGradient id="nr12-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="nr12-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -457,12 +533,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">NR 12 <span>Segurança em Máquinas</span></div>
           <h3>Vistoria e Laudo NR 12</h3>
           <p>Inspeção de proteções, dispositivos de segurança, comandos e sinalização em máquinas e equipamentos. Laudo aponta não conformidades, norma de referência e caminho para adequação.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Checklist por equipamento com registro fotográfico</li>
             <li>Classificação das não conformidades por risco</li>
             <li>ART registrada no CREA pelo responsável técnico</li>
             <li>Plano de adequação priorizado por urgência</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="NR 12 — Vistoria de Máquinas e Equipamentos">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -470,7 +548,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <!-- NR 13 -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inspeção NR 13 de vasos de pressão e caldeiras em Recife: vaso com manômetro e válvula de segurança"><title>Inspeção NR 13 de vasos de pressão e caldeiras em Recife: vaso com manômetro e válvula de segurança</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inspeção NR 13 de vasos de pressão e caldeiras em Recife: vaso com manômetro e válvula de segurança"><title>Inspeção NR 13 de vasos de pressão e caldeiras em Recife: vaso com manômetro e válvula de segurança</title>
             <defs>
               <linearGradient id="nr13-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="nr13-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -514,12 +592,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">NR 13 <span>Vasos de Pressão e Caldeiras</span></div>
           <h3>Inspeção e Laudo NR 13</h3>
           <p>Inspeção periódica de caldeiras, vasos de pressão e tubulações industriais, com elaboração do prontuário técnico e certificação conforme exigências da NR 13 e ABNT.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Inspeção de segurança inicial e periódica</li>
             <li>Elaboração e atualização do prontuário</li>
             <li>Verificação de válvulas de segurança e manômetros</li>
             <li>ART e Relatório de Inspeção — RI assinado por engenheiro</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="NR 13 — Vasos de Pressão e Caldeiras">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -527,7 +607,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <!-- CAMINHÃO MUNCK -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laudo e inspeção de caminhão munck com ART no Nordeste"><title>Laudo e inspeção de caminhão munck com ART no Nordeste</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laudo e inspeção de caminhão munck com ART no Nordeste"><title>Laudo e inspeção de caminhão munck com ART no Nordeste</title>
             <defs>
               <linearGradient id="munck-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="munck-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -574,12 +654,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">Içamento <span>Equipamento Autopropelido</span></div>
           <h3>Inspeção de Caminhão Munck</h3>
           <p>Laudo técnico de inspeção estrutural e de capacidade de carga em caminhões munck e guindastes, atestando a segurança operacional e conformidade com as normas de equipamentos de içamento.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Inspeção visual e funcional da lança e estrutura</li>
             <li>Verificação da tabela de capacidade de carga (SWL)</li>
             <li>Teste operacional e verificação de dispositivos de segurança</li>
             <li>Laudo com ART e prazo de validade definido</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="Caminhão Munck — Inspeção e Laudo">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -587,7 +669,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <!-- GRUPO GERADOR -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inspeção e laudo de grupo gerador em Recife e Pernambuco"><title>Inspeção e laudo de grupo gerador em Recife e Pernambuco</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inspeção e laudo de grupo gerador em Recife e Pernambuco"><title>Inspeção e laudo de grupo gerador em Recife e Pernambuco</title>
             <defs>
               <linearGradient id="ger-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="ger-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -626,12 +708,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">Elétrica/Mecânica <span>NR 10 / ABNT</span></div>
           <h3>Inspeção de Grupo Gerador</h3>
           <p>Inspeção técnica e laudo de liberação para operação de grupos geradores de energia, verificando as condições elétricas, mecânicas e de segurança conforme normas técnicas.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Inspeção elétrica e mecânica completa</li>
             <li>Verificação do sistema de transferência automática (ATS)</li>
             <li>Avaliação do aterramento e proteções elétricas</li>
             <li>Laudo de liberação com ART — obrigatório para seguradoras</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="Grupo Gerador — Inspeção e Liberação">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -639,7 +723,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <!-- PMOC -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PMOC de ar-condicionado em Recife: split e condensadora com plano de manutenção"><title>PMOC de ar-condicionado em Recife: split e condensadora com plano de manutenção</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PMOC de ar-condicionado em Recife: split e condensadora com plano de manutenção"><title>PMOC de ar-condicionado em Recife: split e condensadora com plano de manutenção</title>
             <defs>
               <linearGradient id="pmoc-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="pmoc-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -679,12 +763,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">Lei 13.589 <span>Climatização</span></div>
           <h3>PMOC — Climatização</h3>
           <p>Elaboração do Plano de Manutenção, Operação e Controle de sistemas de ar-condicionado, obrigatório para ambientes de uso público e coletivo, com responsável técnico designado.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Enquadramento da edificação e equipamentos</li>
             <li>Plano de manutenção personalizado com cronograma</li>
             <li>Responsável técnico e ART designados</li>
             <li>Relatórios periódicos para Vigilância Sanitária</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="PMOC — Climatização">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -693,7 +779,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <!-- ELEVADORES -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laudo de elevador em Pernambuco: inspeção de cabos, polia e portas conforme ABNT"><title>Laudo de elevador em Pernambuco: inspeção de cabos, polia e portas conforme ABNT</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laudo de elevador em Pernambuco: inspeção de cabos, polia e portas conforme ABNT"><title>Laudo de elevador em Pernambuco: inspeção de cabos, polia e portas conforme ABNT</title>
             <defs>
               <linearGradient id="elev-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="elev-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -736,12 +822,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">ABNT NBR 16042 <span>Elevadores e Plataformas</span></div>
           <h3>Inspeção e Laudo de Elevadores</h3>
           <p>Inspeção técnica e emissão de laudo de segurança para elevadores de passageiros, cargas e plataformas de acessibilidade, verificando condições mecânicas, elétricas e de segurança conforme a ABNT NBR 16042 e legislações estaduais.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Inspeção dos cabos de suspensão, polia e casa de máquinas</li>
             <li>Verificação do limitador de velocidade e para-choques</li>
             <li>Avaliação do sistema de portas, guias e dispositivos de segurança</li>
             <li>Laudo de conformidade com ART — exigido por concessionárias e seguradoras</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="Inspeção e Laudo de Elevadores">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -749,7 +837,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <!-- PLAYGROUND -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inspeção de playground ABNT NBR 16071 em Recife para condomínios e escolas"><title>Inspeção de playground ABNT NBR 16071 em Recife para condomínios e escolas</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inspeção de playground ABNT NBR 16071 em Recife para condomínios e escolas"><title>Inspeção de playground ABNT NBR 16071 em Recife para condomínios e escolas</title>
             <defs>
               <linearGradient id="play-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="play-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -790,12 +878,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">ABNT NBR 16071 <span>Playgrounds</span></div>
           <h3>Inspeção de Playgrounds</h3>
           <p>Avaliação de brinquedos, pisos de absorção de impacto, fixações e pontos de risco, conforme a série ABNT NBR 16071, para condomínios, escolas, parques e shopping centers.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Inspeção visual e funcional conforme ABNT NBR 16071</li>
             <li>Verificação do piso de amortecimento e zonas de queda livre</li>
             <li>Relatório fotográfico detalhado com cada item avaliado</li>
             <li>Certificação de conformidade ou plano de adequação</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="Playground — ABNT NBR 16071">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -803,7 +893,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <!-- RECLASSIFICAÇÃO DE MONTA -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reclassificação de monta de veículo sinistrado em Recife e Pernambuco"><title>Reclassificação de monta de veículo sinistrado em Recife e Pernambuco</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reclassificação de monta de veículo sinistrado em Recife e Pernambuco"><title>Reclassificação de monta de veículo sinistrado em Recife e Pernambuco</title>
             <defs>
               <linearGradient id="monta-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="monta-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -840,12 +930,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">DENATRAN / CTB <span>Veículos Sinistrados</span></div>
           <h3>Reclassificação de Monta</h3>
           <p>Avaliação técnica de veículos reparados após sinistro para reclassificação da monta do dano, com laudo fundamentado conforme a legislação de trânsito e requisitos de seguradoras.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Inspeção estrutural, mecânica e de carroceria</li>
             <li>Classificação do dano conforme Resolução CONTRAN</li>
             <li>Laudo técnico para seguradora e Detran</li>
             <li>Responsabilidade técnica formal com ART</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="Reclassificação de Monta — Veículos">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -853,7 +945,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       <!-- LAUDO PERICIAL EM VEÍCULOS -->
       <div class="svc-card reveal">
         <div class="svc-img">
-          <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laudo pericial em veículos para seguradoras e processos judiciais no Nordeste"><title>Laudo pericial em veículos para seguradoras e processos judiciais no Nordeste</title>
+          <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Laudo pericial em veículos para seguradoras e processos judiciais no Nordeste"><title>Laudo pericial em veículos para seguradoras e processos judiciais no Nordeste</title>
             <defs>
               <linearGradient id="per-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F8FF"/><stop offset="1" stop-color="#E4EEFC"/></linearGradient>
               <linearGradient id="per-m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D74E8"/><stop offset="1" stop-color="#0A4FC0"/></linearGradient>
@@ -899,12 +991,14 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="svc-norm">Perícia <span>Seguradoras e Judicial</span></div>
           <h3>Laudo Pericial em Veículos</h3>
           <p>Perícia técnica em veículos para seguradoras, advogados e processos judiciais. Analisamos danos, falhas mecânicas e a dinâmica do sinistro e entregamos uma conclusão fundamentada, com nexo causal, que sustenta a decisão de regulação ou a tese no processo.</p>
+          <details class="svc-more"><summary>O que está incluso</summary>
           <ul class="svc-list">
             <li>Análise de danos, falhas mecânicas e vestígios do sinistro</li>
             <li>Nexo causal e conclusão técnica fundamentada</li>
             <li>Assistência técnica judicial e resposta a quesitos</li>
             <li>Laudo pericial com ART e registro fotográfico completo</li>
           </ul>
+          </details>
           <a href="#contato" class="svc-cta" data-servico="Laudo Pericial em Veículos — Seguradoras e Judicial">Solicitar orçamento deste serviço <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -936,7 +1030,8 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       </div>
       <p>Do síndico ao gestor industrial, entregamos o documento que a sua fiscalização, a sua seguradora ou o seu conselho vai pedir.</p>
     </div>
-    <div class="seg-grid">
+    <p class="swipe-hint" aria-hidden="true">Deslize para ver mais <span>→</span></p>
+    <div class="seg-grid mcarousel">
       <div class="seg-card reveal"><span class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span><h3>Condomínios</h3><p>Elevadores, playgrounds, ar-condicionado e gerador das áreas comuns com laudo e ART, para o síndico comprovar a segurança em assembleia, na fiscalização e no seguro.</p><ul class="seg-tags"><li>Elevadores</li><li>Playground</li><li>PMOC</li><li>Gerador</li></ul></div>
       <div class="seg-card reveal"><span class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><h3>Escolas</h3><p>Brinquedos, pisos de impacto e climatização avaliados com rigor, porque o ambiente recebe crianças todos os dias e os pais esperam essa garantia.</p><ul class="seg-tags"><li>Playground</li><li>PMOC</li><li>Elevadores</li></ul></div>
       <div class="seg-card reveal"><span class="exp-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20V8l6 4V8l6 4V4h8v16z"/><path d="M2 20h20"/></svg></span><h3>Indústrias e empresas</h3><p>Máquinas, caldeiras, compressores, munck e geradores em conformidade com as NRs, com plano de adequação priorizado por risco.</p><ul class="seg-tags"><li>NR 12</li><li>NR 13</li><li>Munck</li><li>Gerador</li></ul></div>
@@ -1002,7 +1097,8 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       </div>
       <p class="lede" style="color:var(--band-muted)">O mesmo roteiro vale para todos os serviços. Você sabe o que acontece em cada fase e o que vai receber no final.</p>
     </div>
-    <ol class="steps reveal">
+    <p class="swipe-hint" aria-hidden="true">Deslize para ver mais <span>→</span></p>
+    <ol class="steps mcarousel reveal">
       <li class="step"><span class="step-k">ETAPA 01</span><h3>Levantamento</h3><p>Entendemos a operação, identificamos os equipamentos ou áreas e definimos o escopo da vistoria com você.</p></li>
       <li class="step"><span class="step-k">ETAPA 02</span><h3>Vistoria em campo</h3><p>Inspeção no local com checklist estruturado, registro fotográfico e medições técnicas pelo engenheiro responsável.</p></li>
       <li class="step"><span class="step-k">ETAPA 03</span><h3>Laudo e ART</h3><p>Relatório técnico com não conformidades, norma de referência e ART registrada no CREA pelo responsável.</p></li>
