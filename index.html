@@ -1101,7 +1101,10 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
       </ul>
     </div>
     <div class="reveal">
-      <form class="contact-form" id="contactForm" novalidate>
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="4a9cf8b2-d3f0-4a50-8203-d45db75fb32f">
+        <input type="hidden" name="subject" value="Novo pedido de orçamento pelo site — AM Engenharia">
+        <input type="hidden" name="from_name" value="Site AM Engenharia">
         <div class="f2">
           <div class="field"><label for="nome">Nome <span class="req">*</span></label><input id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required></div>
           <div class="field"><label for="telefone">Telefone / WhatsApp <span class="req">*</span></label><input id="telefone" name="telefone" type="tel" placeholder="(81) 90000-0000" autocomplete="tel" inputmode="tel" required></div>
@@ -1129,7 +1132,7 @@ em.grad{font-style:italic;background:linear-gradient(100deg,var(--brand-hi) 10%,
           <div class="field"><label for="cidade">Cidade</label><input id="cidade" name="cidade" type="text" placeholder="Ex.: Recife - PE" autocomplete="address-level2"></div>
         </div>
         <div class="field"><label for="msg">Detalhes</label><textarea id="msg" name="msg" placeholder="Ex.: 3 compressores de 100 kgf/cm², caldeira de 15 m³, laudo para seguradora."></textarea></div>
-        <div class="hp" aria-hidden="true"><label for="_honey">Não preencha</label><input id="_honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+        <div class="hp" aria-hidden="true"><label for="botcheck">Não marque</label><input id="botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></div>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
         <button type="submit" class="btn" id="formBtn">Enviar solicitação →</button>
         <p class="form-note">Respondemos em até 24 horas. Seus dados são usados apenas para responder a este pedido.</p>
@@ -1206,13 +1209,14 @@ mobileMenu.addEventListener('click', e => { if(e.target===mobileMenu||e.target.c
 const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }), {threshold:.1});
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 /* ===== Formulário de orçamento: envio para o e-mail da AM Engenharia =====
-   O envio usa o FormSubmit (formsubmit.co), serviço gratuito que encaminha o formulário por e-mail.
-   No PRIMEIRO envio, o FormSubmit manda um e-mail de ativação para o endereço abaixo:
-   é preciso abrir esse e-mail e clicar em "Activate Form" uma única vez.
-   Para trocar o e-mail de destino, altere apenas a constante abaixo. */
+   O envio usa o Web3Forms (web3forms.com). O e-mail de destino é o que está cadastrado
+   na conta Web3Forms ligada à chave de acesso abaixo (WEB3FORMS_KEY).
+   Para trocar o destino, troque a chave ou o e-mail no painel do Web3Forms.
+   EMAIL_DESTINO só é usado no botão alternativo "Enviar pelo meu e-mail". */
 const EMAIL_DESTINO = 'amengenharia@myyahoo.com';
 const WHATSAPP = '5581998388993';
-const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL_DESTINO;
+const WEB3FORMS_KEY = '4a9cf8b2-d3f0-4a50-8203-d45db75fb32f';
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
 
 const form = document.getElementById('contactForm');
 const statusBox = document.getElementById('formStatus');
@@ -1271,7 +1275,7 @@ function alternativas(d) {
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if (val('_honey')) return; // robô
+  if (document.getElementById('botcheck').checked) return; // robô
   if (!validar()) { showStatus('err', 'Preencha nome, telefone e um e-mail válido para enviarmos o orçamento.'); return; }
 
   const d = { nome: val('nome'), telefone: val('telefone'), email: val('email'), empresa: val('empresa'),
@@ -1288,10 +1292,12 @@ form.addEventListener('submit', async e => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: 'Novo pedido de orçamento pelo site — ' + (d.servico || 'Serviço não informado'),
-        _template: 'table',
-        _captcha: 'false',
-        _replyto: d.email,
+        access_key: WEB3FORMS_KEY,
+        subject: 'Novo pedido de orçamento pelo site — ' + (d.servico || 'Serviço não informado'),
+        from_name: 'Site AM Engenharia',
+        replyto: d.email,
+        botcheck: false,
+        name: d.nome, email: d.email,
         Nome: d.nome, Telefone: d.telefone, 'E-mail': d.email,
         'Empresa / Local': d.empresa || '-', Cidade: d.cidade || '-',
         'Serviço': d.servico || '-', Detalhes: d.detalhes || '-',
